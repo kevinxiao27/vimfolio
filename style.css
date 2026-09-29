@@ -650,6 +650,29 @@ html, body {
   .line-number { width: 36px; font-size: 11px; }
 }
 
+@media (hover: none) and (pointer: coarse) {
+  .file-line.cursor,
+  .content-line.cursor {
+    background: transparent;
+  }
+
+  .file-line.cursor::before,
+  .content-line.cursor::before {
+    display: none;
+  }
+
+  .file-line.cursor .line-number,
+  .content-line.cursor .line-number {
+    color: var(--fg-dim);
+    font-weight: 400;
+  }
+
+  .file-line.cursor .file-icon {
+    border-color: rgba(92, 103, 115, 0.34);
+    background: rgba(255, 255, 255, 0.66);
+  }
+}
+
 /* ── Notification ────────────────────────────── */
 #notification {
   position: fixed;
