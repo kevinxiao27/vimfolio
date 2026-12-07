@@ -31,6 +31,13 @@ const EDUCATION = [
 
 const EXPERIENCE = [
     {
+        role: 'Incoming Engineering Intern',
+        org: 'Perplexity',
+        link: 'https://www.perplexity.ai/',
+        date: 'Summer 2027',
+        desc: [],
+    },
+    {
         role: 'Research Intern',
         org: 'Systopia Lab',
         link: 'https://systopia.cs.ubc.ca/',
@@ -261,7 +268,7 @@ function appendDescriptionLines(lines, descriptions) {
 function buildAboutMeLines() {
     const lines = [
         { html: '<span class="heading">Kevin Xiao</span>' },
-        { html: '<span class="subheading">CS + Business @ UBC · Prev @ Tesla</span>' },
+        { html: '<span class="subheading">CS + Business @ UBC · Incoming @ Perplexity · Prev @ Tesla</span>' },
         { html: '<span class="subheading">I solve problems at the intersection of complex systems and effective interfaces.</span>' },
         { html: '' },
         { html: '<span class="divider-line">────────────────────────────────────────</span>' },
@@ -279,9 +286,11 @@ function buildExperienceLines() {
             lines.push({ html: '' });
         }
         lines.push({ html: `<span class="heading">${escapeHtml(exp.role)}</span>` });
-        lines.push({ html: `<span class="subheading"><a class="link" href="${exp.link}" target="_blank" rel="noopener">${escapeHtml(exp.org)}</a> · ${escapeHtml(exp.date)}</span>` });
-        lines.push({ html: '' });
-        appendDescriptionLines(lines, exp.desc);
+        lines.push({ html: `<span class="subheading"><a class="link" href="${exp.link}" target="_blank" rel="noopener">${escapeHtml(exp.org)}</a>${exp.date ? ` · ${escapeHtml(exp.date)}` : ''}</span>` });
+        if (exp.desc.length > 0) {
+            lines.push({ html: '' });
+            appendDescriptionLines(lines, exp.desc);
+        }
     });
     return lines;
 }
@@ -395,7 +404,7 @@ function renderSplash() {
     <div class="splash">
       <div class="name">Kevin Xiao</div>
       <div class="bio">CS + Business @ UBC</div>
-      <div class="bio">Prev @ Tesla</div>
+      <div class="bio">Incoming @ Perplexity · Prev @ Tesla</div>
       <div class="hint" id="splash-hint">press <kbd>-</kbd> to explore. type <kbd>:help</kbd> for commands.</div>
     </div>
   `;
