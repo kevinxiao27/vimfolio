@@ -4,37 +4,87 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kevin Xiao</title>
+  <meta name="description" content="Kevin Xiao. CS + Business at UBC, incoming at Perplexity, previously at Tesla.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23fff'/><text x='8' y='12' text-anchor='middle' font-family='Arial,sans-serif' font-size='12' font-weight='700' fill='%23000'>K</text></svg>">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1/dist/geist-mono.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400..600&family=Hanken+Grotesk:wght@400..600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="blog.css">
 </head>
 <body>
-  <div id="background"></div>
+  <header id="menu-bar">
+    <h1>Kevin Xiao</h1>
+    <time id="clock"></time>
+  </header>
 
-  <div id="terminal">
-    <div id="title-bar">
-      <span class="dot dot-red"></span>
-      <span class="dot dot-yellow"></span>
-      <span class="dot dot-green"></span>
-      <span class="title-text">kevin@portfolio ~ nvim</span>
-    </div>
-    <div id="content"></div>
-    <div id="status-bar">
-      <span id="mode-indicator">NORMAL</span>
-      <span id="current-path">~/portfolio</span>
-      <span>
-        <span id="count-display"></span>
-        <span id="cursor-pos"></span>
-      </span>
-    </div>
-  </div>
+  <main id="desktop">
+    <nav id="shortcuts" aria-label="Desktop">
+      <button class="shortcut" data-opens="terminal">
+        <img class="shortcut-tile" src="icons/kitty.svg" alt="">
+        <span class="shortcut-label">Terminal</span>
+      </button>
+      <button class="shortcut" data-opens="blog">
+        <img class="shortcut-tile tile-blog" src="icons/blog.webp" alt="">
+        <span class="shortcut-label">Blog</span>
+      </button>
+    </nav>
 
-  <div id="command-bar" class="hidden">
-    <input id="command-input" type="text" autocomplete="off" spellcheck="false" />
-  </div>
+    <section class="window" id="terminal" aria-label="Terminal" tabindex="-1" hidden>
+      <div class="title-bar">
+        <div class="window-buttons">
+          <button class="dot dot-red" data-action="close" aria-label="Close terminal" title="Close"></button>
+          <button class="dot dot-yellow" data-action="minimize" aria-label="Minimize terminal" title="Minimize"></button>
+          <button class="dot dot-green" data-action="maximize" aria-label="Maximize terminal" title="Maximize"></button>
+        </div>
+        <span class="title-text" id="terminal-title"></span>
+      </div>
 
-  <div id="notification" class="hidden"></div>
+      <div id="shell">
+        <div id="shell-output" role="log"></div>
+        <form id="shell-form" autocomplete="off">
+          <label id="shell-prompt" for="shell-input"></label>
+          <input id="shell-input" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+          <button id="shell-ghost" type="submit" tabindex="-1"></button>
+        </form>
+      </div>
 
+      <div id="nvim" hidden>
+        <div id="nvim-winbar"></div>
+        <div id="nvim-buffer"></div>
+        <div id="nvim-status">
+          <span id="nvim-mode">NORMAL</span>
+          <span id="nvim-hints"></span>
+          <span id="nvim-pos"></span>
+        </div>
+        <div id="nvim-cmdline">
+          <span id="nvim-message" role="status"></span>
+          <form id="nvim-command" hidden>
+            <label for="nvim-command-input">:</label>
+            <input id="nvim-command-input" type="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Command">
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="window" id="blog" aria-label="Blog" tabindex="-1" hidden>
+      <div class="title-bar">
+        <div class="window-buttons">
+          <button class="dot dot-red" data-action="close" aria-label="Close blog" title="Close"></button>
+          <button class="dot dot-yellow" data-action="minimize" aria-label="Minimize blog" title="Minimize"></button>
+          <button class="dot dot-green" data-action="maximize" aria-label="Maximize blog" title="Maximize"></button>
+        </div>
+        <span class="title-text">Blog</span>
+      </div>
+      <div id="blog-view" tabindex="-1"></div>
+    </section>
+  </main>
+
+  <script src="content.js"></script>
+  <script src="desktop.js"></script>
+  <script src="nvim.js"></script>
+  <script src="shell.js"></script>
+  <script src="blog.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
