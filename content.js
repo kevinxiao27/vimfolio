@@ -94,6 +94,7 @@ const LEADERSHIP = [
     },
 ];
 
+// Newest first. The position becomes the number in the file name.
 const PROJECTS = [
     {
         name: 'PSync – Decentralized File Synchronization System',
@@ -242,8 +243,8 @@ const ROOT = dir({
                 'about-me.md': file(buildAboutMeLines),
                 'experience.md': file(buildExperienceLines),
                 'leadership.md': file(buildLeadershipLines),
-                projects: dir(Object.fromEntries(PROJECTS.map(proj => [
-                    `${proj.name.split(' ')[0].toLowerCase()}.md`,
+                projects: dir(Object.fromEntries(PROJECTS.map((proj, i) => [
+                    `${i}-${proj.name.split(' ')[0].toLowerCase()}.md`,
                     file(() => buildProjectLines(proj)),
                 ]))),
                 'links.md': file(buildLinkLines),
