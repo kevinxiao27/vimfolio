@@ -1,3 +1,4 @@
 [
+  { "slug": "an-introduction-to-distributed-systems", "title": "An introduction to distributed systems", "date": "2026-12-26", "series": "Distributed File System Series, Part 1" },
   { "slug": "layout-sample", "title": "Layout sample", "date": "2026-12-24", "draft": true }
 ]

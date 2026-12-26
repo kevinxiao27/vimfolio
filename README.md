@@ -10,7 +10,7 @@ python3 -m http.server
 
 ### Add a post
 1. Write `posts/my-post.md`. `##` starts a chapter, `###` a numbered section, and `[^1]` a note in the margin.
-2. Add `{ "slug": "my-post", "title": "My post", "date": "2027-01-31" }` to `posts/index.json`. Add `"draft": true` to keep it off the list; `open Blog.app --args --drafts` shows drafts.
+2. Add `{ "slug": "my-post", "title": "My post", "date": "2027-01-31" }` to `posts/index.json`. Add `"draft": true` to keep it off the list; `open Blog.app --args --drafts` shows drafts. Add `"series": "My series, part 1"` to show that line by the date.
 
 Everything else on the site is in `content.js`.
 

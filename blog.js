@@ -100,7 +100,7 @@ const Blog = (() => {
                     <h1>Blog</h1>
                     ${posts.length ? `<ul class="post-list">${posts.map(post => `
                         <li><button data-slug="${escapeHtml(post.slug)}">
-                            <span>${escapeHtml(post.title)}</span>
+                            <span>${escapeHtml(post.title)}${seriesLine(post)}</span>
                             <span class="post-date">${post.draft ? 'Draft' : formatDate(post.date)}</span>
                         </button></li>`).join('')}</ul>`
                     : `<p class="blog-empty">${message || 'Coming soon.'}</p>`}
@@ -117,7 +117,7 @@ const Blog = (() => {
                 </nav>
                 <article class="blog-article">
                     <h1>${escapeHtml(post.title)}</h1>
-                    <p class="post-date">${post.draft ? 'Draft' : formatDate(post.date)}</p>
+                    <p class="post-date">${post.draft ? 'Draft' : formatDate(post.date)}${seriesLine(post)}</p>
                     ${parser.parse(markdown)}
                 </article>
                 <aside class="blog-notes" aria-label="Notes"></aside>
@@ -138,7 +138,9 @@ const Blog = (() => {
     function buildContents() {
         const sidebar = $view.querySelector('.blog-sidebar');
         const chapters = [...$view.querySelectorAll('article h2')];
-        sections = [$view.querySelector('h1'), ...chapters].map((heading, i) => {
+        const intro = $view.querySelector('.post-date + h2') ? [] : [$view.querySelector('h1')];
+        sections = [...intro, ...chapters].map(heading => {
+            const i = chapters.indexOf(heading) + 1; // 0 for the intro
             const button = document.createElement('button');
             button.className = 'contents-item';
             button.innerHTML = `<span>${i ? (ROMAN[i - 1] ?? i) + '.' : ''}</span><span>${i ? heading.innerHTML : 'Intro'}</span>`;
@@ -230,6 +232,10 @@ const Blog = (() => {
     function flash(el) {
         el.classList.add('flash');
         setTimeout(() => el.classList.remove('flash'), 1500);
+    }
+
+    function seriesLine(post) {
+        return post.series ? ` <span class="post-series">${escapeHtml(post.series)}</span>` : '';
     }
 
     function formatDate(date) {
