@@ -169,6 +169,16 @@ const Nvim = (() => {
         renderCursor();
     }
 
+    // Puts the section that mentions the text at the top of the window.
+    function jumpTo(text) {
+        const lines = [...$buffer.querySelectorAll('.line')];
+        const match = lines.findIndex(line => line.textContent.includes(text));
+        const heading = lines.findLastIndex((line, i) => i <= match && line.querySelector('.heading'));
+        if (heading < 0) return;
+        moveTo(heading);
+        $buffer.scrollTop = lines[heading].offsetTop - 8;
+    }
+
     // ── Commands ─────────────────────────────────────
 
     function openCommandLine() {
@@ -310,7 +320,7 @@ const Nvim = (() => {
     }
 
     return {
-        start, kill, handleKey,
+        start, kill, handleKey, jumpTo,
         isRunning: () => view !== null,
         path: () => view?.path,
     };

@@ -15,6 +15,8 @@ const Shell = (() => {
     let previousDir = START_DIR;
     let history = [];
     let historyIndex = 0;
+    let fromLink = false; // nvim was opened by a link, so leaving it returns to the same spot
+    let scrollBefore = 0;
 
     // ── Output ───────────────────────────────────────
 
@@ -128,6 +130,8 @@ const Shell = (() => {
             const path = args[0] && resolvePath(args[0], cwd);
             if (path && !lookup(path)) return print(`nvim: ${args[0]}: No such file or directory`, 'error');
             if (path && lookup(path).type === 'app') return print(`nvim: ${appHint(baseName(path))}`, 'error');
+            fromLink = false;
+            scrollBefore = $shell.scrollTop;
             $shell.hidden = true;
             Nvim.start({ path, from: cwd, quit: resume });
             focus();
@@ -289,6 +293,7 @@ const Shell = (() => {
     function resume() {
         $shell.hidden = false;
         prompt();
+        if (fromLink) $shell.scrollTop = scrollBefore;
         focus();
         Router.update();
     }
@@ -306,14 +311,27 @@ const Shell = (() => {
         Router.update();
     }
 
-    // Opens a path from a link such as #/projects.md.
-    function edit(path) {
-        if (Nvim.path() === path) return;
-        $ghost.textContent = '';
-        setInput('');
-        if (Nvim.isRunning()) Nvim.kill();
-        commands.nvim([path]);
+    // Opens a path from a link such as #/projects, at a section if there is one.
+    function edit(path, section) {
+        if (Nvim.path() !== path) {
+            const linked = fromLink || !Nvim.isRunning();
+            const scroll = Nvim.isRunning() ? scrollBefore : $shell.scrollTop;
+            $ghost.textContent = '';
+            setInput('');
+            if (Nvim.isRunning()) Nvim.kill();
+            commands.nvim([path]);
+            fromLink = linked;
+            scrollBefore = scroll;
+        }
+        if (section) Nvim.jumpTo(section);
     }
 
-    return { focus, reset, edit };
+    // The browser's back button, once there is no file left in the address.
+    function back() {
+        if (!fromLink) return edit();
+        Nvim.kill();
+        resume();
+    }
+
+    return { focus, reset, edit, back };
 })();

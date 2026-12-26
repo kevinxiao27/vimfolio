@@ -1,4 +1,5 @@
-// Links: #/ is the file list, #/education.md a file, #/blog the blog, #/blog/slug a post.
+// Links: #/ is the file list, #/education.md a file, #/experience.md:Tesla a section of it,
+// #/blog the blog, #/blog/slug a post.
 
 const Router = (() => {
     let applying = true; // until the first link has been read
@@ -23,18 +24,19 @@ const Router = (() => {
     }
 
     function apply() {
-        const path = location.hash.match(/^#\/(.*)$/)?.[1]
+        const [link, section] = decodeURIComponent(location.hash).split(':');
+        const path = link.match(/^#\/(.*)$/)?.[1]
             .replace(/^projects\.md$/, 'projects')
             .replace(/^about-me\.md$/, 'education.md');
         applying = true;
         if (path === undefined) {
             if (Desktop.active() === 'blog') Desktop.close('blog');
-            else if (Nvim.isRunning()) Shell.edit();
+            else if (Nvim.isRunning()) Shell.back();
         } else if (path === 'blog' || path.startsWith('blog/')) {
             Blog.open(path.slice(5));
         } else if (lookup(resolvePath(path, START_DIR))) {
             Desktop.open('terminal');
-            Shell.edit(resolvePath(path, START_DIR));
+            Shell.edit(resolvePath(path, START_DIR), section);
         }
         applying = false;
     }
