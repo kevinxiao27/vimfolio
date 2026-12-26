@@ -13,10 +13,19 @@ const EDUCATION = [
             "CUS Junior Award ('25)",
             "John Young Memorial Prize in Economics ('24)",
         ],
+        // Newest first.
         coursework: [
-            'Operating Systems (98%)',
-            'Computer Networking (100%)',
-            'Algorithmic Design and Analysis (96%)',
+            { course: 'CPSC 448 – Directed Studies in Computer Science', grade: '98%', term: '2026W' },
+            { course: 'CPSC 310 – Introduction to Software Engineering', grade: '96%', term: '2026W' },
+            { course: 'CPSC 320 – Intermediate Algorithm Design and Analysis', grade: '96%', term: '2025W' },
+            { course: 'CPSC 317 – Introduction to Computer Networking', grade: '100%', term: '2025W' },
+            { course: 'CPSC 313 – Computer Hardware and Operating Systems', grade: '98%', term: '2025W' },
+            { course: 'CPSC 304 – Introduction to Relational Databases', grade: '97%', term: '2025S' },
+            { course: 'CPSC 213 – Introduction to Computer Systems', grade: '91%', term: '2024W' },
+            { course: 'CPSC 221 – Basic Algorithms and Data Structures', grade: '94%', term: '2024S' },
+            { course: 'CPSC 210 – Software Construction', grade: '99%', term: '2023W' },
+            { course: 'CPSC 121 – Models of Computation', grade: '98%', term: '2023W' },
+            { course: 'CPSC 110 – Computation, Programs, and Programming', grade: '99%', term: '2023W' },
         ],
     },
 ];
@@ -82,6 +91,10 @@ const LEADERSHIP = [
             'Enabled 10k+ networking interactions via custom NFC hardware integration, contributing to Club of the Year and Conference of the Year awards and driving a 30% YoY increase in attendee retention.',
             'Led and mentored 10 engineers in delivering full-stack projects, conducting code reviews and guiding technical design, development, and deployment.',
         ],
+        more: {
+            title: 'Development Team End of Year Recap, 2024–2025',
+            link: 'https://ubcbiztech.medium.com/development-team-end-of-year-recap-ubc-biztech-2024-2025-61778666510a',
+        },
     },
     {
         role: 'Teaching Assistant – Object-Oriented Programming (CPSC 210)',
@@ -133,18 +146,6 @@ function appendDescriptionLines(lines, descriptions) {
 
 // ── Content Lines ────────────────────────────────────
 
-function buildAboutMeLines() {
-    const lines = [
-        { html: '<span class="heading">Kevin Xiao</span>' },
-        { html: '<span class="subheading">CS + Business @ UBC · Incoming @ Perplexity · Prev @ Tesla</span>' },
-        { html: '<span class="subheading">I solve problems at the intersection of complex systems and effective interfaces.</span>' },
-        { html: '' },
-        { html: '<span class="divider-line">────────────────────────────────────────</span>' },
-        { html: '' },
-    ];
-    return lines.concat(buildEducationLines());
-}
-
 function buildExperienceLines() {
     const lines = [];
     EXPERIENCE.forEach((exp, i) => {
@@ -175,6 +176,10 @@ function buildLeadershipLines() {
         lines.push({ html: `<span class="subheading"><a class="link" href="${entry.link}" target="_blank" rel="noopener">${escapeHtml(entry.org)}</a> · ${escapeHtml(entry.date)}</span>` });
         lines.push({ html: '' });
         appendDescriptionLines(lines, entry.desc);
+        if (entry.more) {
+            lines.push({ html: '' });
+            lines.push({ html: `<span class="prompt">&gt;</span> <a class="link" href="${entry.more.link}" target="_blank" rel="noopener">${escapeHtml(entry.more.title)}</a>`, hang: true });
+        }
     });
     return lines;
 }
@@ -197,8 +202,8 @@ function buildEducationLines() {
         });
         lines.push({ html: '' });
         lines.push({ html: '<span class="prompt">Relevant Coursework</span>' });
-        edu.coursework.forEach(course => {
-            lines.push({ html: `<span class="prompt">▸</span> ${escapeHtml(course)}` });
+        edu.coursework.forEach(({ course, grade, term }) => {
+            lines.push({ html: `<span class="prompt">▸</span> ${escapeHtml(course)} (${grade}) <span class="subheading">· ${term}</span>`, hang: true });
         });
     });
     return lines;
@@ -226,6 +231,78 @@ function buildLinkLines() {
     ];
 }
 
+// What whoami prints.
+const PORTRAIT = `
+
+                                       @@@@@@
+                                      @@@@@@@@%%@@@@@@@@@
+                                  @@@@@@@@@@@@@@@@@@@@@@@@@%
+                            @@@@@%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                          @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                         @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@
+                        @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@@@@@@
+                       @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                       @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                      @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                    @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                   @@@@@@@@@@@@@@@@@@@@@@@@@@%%%@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+                  @@@@@@@@@@@@@%%%%%@@@@%@@@@###@@@%##@@@@@@@@@%%@@@@@#%@@@@@@@@@
+                  @@@@@@@@@@@@@@%#*%@%%%%@@@@%#*@@%#*+#*%@@@@@@%+#@@@@@@@@@@@@@@
+                 @@@%@@@@@@@@@@@@@@@@@%%#%%#*####%%#-#%**@@@@@%+=.*@@@%@@@@@@@@@@
+                 @@@@%@@@@@@@@@@@@@@@@@%@%@@@@@%@@@%#@@%*%@@@@*.+--+*###@@@@@@@@@
+                 @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@*=*@@@%%%=*%::..::.-**@@@@@@@@
+                   @@@@@@@@@@@@@%%%@@@@@@@@@%@@@%*@-#@@@@@%:.+%=-...-...-*@@@@@@@
+                   @@@@%%@@@@@@@%%#@@%@@%%%%@@@%==#@@@@@@*...#--..::-.....+#@@@@
+                   @@@@%%@@@@@@@@@%@@@@@@@%%@@@#==-:-###:...=+-:...........+#@@
+                   @@@@@@@@@@@@@@@@@@@@@@@@@@@@--:.:=--...:+*-..............+@@
+                   @@@@@@@%+=+%@@@@@@@@%@%@@@@*.........-===.:----:::.......+@
+                    @@@@@:....:.=#@@@@@%%@%%%@...........:=++*%@@@@@@#+....#@@
+                    @@@@:......=+.-=@@@@@@%*#=.......:::::=---::.:-+*+-..=+=#
+                    @@@@............:*@@@@@*%=.......:---::-=++****+-....@@@
+                    @@@@........*=....:%@@@#%:.......::..::..--:=*#:.....-:*
+                     @@@*.......-=::...:%@%%*::..:::::........-=++-.........*
+                     @@@@-.......:-+....=%%#-..:::-::.........:--:..........:
+                     @@@@@........=#....:=#*:..:-:::............:-:..........=
+                      @@@@@:.......%-...:-=#-..:-:::.............::..........:
+                      @@@@@@*............:-+:..:--...............--=-:.......=
+                      @@@@@@@@=...........:::..:=-..............=---.........#
+       @@@@@@         #@@@@@@@@@#-.......:::-..:-:.............=:..=+===+:..+
+       @@@%%%%%%%%@@@@@%@@@@@@@@@@@##%*-:-::-..::.............+=.....::.-%*
+       @@%%######*#@@@@%%@@@@@%-:..::++=--::.:::::..........:*=..........+
+       @@%%#******+#@@#=+%@@@@%=-::::-++==:....-::..........-+:..:=====:-%
+       @@###***+++++%@#=-=#@@@#----::-+**=-....::::.........-+:=..:.:.-:+
+      @%%##***++++++@@%*===*#%+----:.-+*#*=-....:::.:.........=+.......+
+  @@@@%####*++++=++#@%%*+++***=----:..-*##*+=:..::-:............=+**=+*@
+@@@@%%%####***+++++%######***##-:::....:*%#**+-:::::..............:---=@
+@@%%%%#**********+++++**%@@#**#%*.......:+###*+=-::::.................=
+@%####*******#***++++===+*%@#*##%%=.......-==+*#*+=---................-
+%%###*****++**#*******+==+*%@***#%%%+......:---=****+=:...............:
+%##**+**++*****#*******++++*@%***#%%%#.......:::-==+**+-::-...........-
+%##*++*#*+++*********+++++++%@#***#%%%%=......:::::--+**+==+=:.......:*
+###**++*##*++******+++++++++*%#*****#%%%%*:....:::::---====+*#=.....:+
+#******+**********+++*+++++++****+++*%##@@@%#......::--::::-+@@@@@*
+****++**++*+++***+=+*#%##*+=+++#**++*%##%%%@%............*@@@@@@%%% @@%@@@@@@@@@
+***+===++++====+*#*%@%**##%*++++#*++*%#####%%+..........%@@@%%##%%%%#%%%#%@%@%@@@@
+###****+==++++++++#@*+**%#=*%*+=+##++#%***#%%#.........%@@@#######*#######%%%%%%@@@
+%%%%%%%#*+==+++***%@####@%**++**++#%+#****###%#*-.......@@%#******#***#*#@%###%@@@@
+%##**##%#*====+*##*+++++*#%*++=+*++*@#+***####%%%%%#+=..=@##******++++*%@####
+#*+++*##%#*===++++**++=+++*%%++==++*%*++****#####%%%###=.%##****++++*#@####%
+###***###%%*===+++++**++++++%%*+==+#**********########%#=*%*+***++*%@#**##%
+####****###%#+==++++++****+++#@%*=+*+**************####%#*@@#**++#@%**#*#%
+###****####%%#*==++++++***++++*%@#*+******************#%%*%%#**+#@#*##*%%
+#*********###%#+=++++*+++***++++%@%*********++**++****###:%%#***@%****#%
+***********##%#*==++++**+++***++#@**********+++++****#%%=.:@##*#@##**#`.slice(1);
+
+function buildWhoamiLines() {
+    return [
+        { html: `Hey there, my name is Kevin, and I'm a student at the University of British Columbia. Most of my experience is within <a class="link" href="#/blog/an-introduction-to-distributed-systems">Distributed Systems</a>, having previously worked at Tesla on robotaxi/fleet management network and platform infrastructure and research under UBC's Systopia lab. I've had experience in leadership and strongly believe in education, having served as UBC BizTech's development lead and a teaching assistant for two undergraduate computer science courses.` },
+        { html: '' },
+        { html: `Right now I'm self-learning machine learning, selected topics in computer architecture, and even more papers in distributed systems. If you would like to chat, message me on <a class="link" href="https://www.linkedin.com/in/kevxiao/" target="_blank" rel="noopener">LinkedIn</a>.` },
+        { html: '' },
+        { html: `<div class="ascii-art" role="img" aria-label="Portrait of Kevin smiling, in a winter jacket">${PORTRAIT}</div>` },
+    ];
+}
+
 // ── File System ──────────────────────────────────────
 
 const LAST_UPDATED = ' 6 Dec  2026';
@@ -240,7 +317,7 @@ const ROOT = dir({
     home: dir({
         kevin: dir({
             portfolio: dir({
-                'about-me.md': file(buildAboutMeLines),
+                'education.md': file(buildEducationLines),
                 'experience.md': file(buildExperienceLines),
                 'leadership.md': file(buildLeadershipLines),
                 projects: dir(Object.fromEntries(PROJECTS.map((proj, i) => [

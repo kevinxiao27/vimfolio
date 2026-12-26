@@ -210,6 +210,9 @@ button { cursor: pointer; }
 .shell-line.listing { white-space: pre; overflow-x: auto; }
 .ls-meta { color: var(--fg-dim); }
 
+/* 84 columns; shrinks to fit phones. */
+.ascii-art { white-space: pre; font-size: min(8px, calc((100vw - 40px) / 51)); line-height: 1; color: #2b3038; user-select: none; }
+
 .prompt-user { color: var(--green); }
 .prompt-path { color: var(--blue); }
 

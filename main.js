@@ -1,4 +1,4 @@
-// Links: #/ is the file list, #/about-me.md a file, #/blog the blog, #/blog/slug a post.
+// Links: #/ is the file list, #/education.md a file, #/blog the blog, #/blog/slug a post.
 
 const Router = (() => {
     let applying = true; // until the first link has been read
@@ -23,7 +23,9 @@ const Router = (() => {
     }
 
     function apply() {
-        const path = location.hash.match(/^#\/(.*)$/)?.[1].replace(/^projects\.md$/, 'projects');
+        const path = location.hash.match(/^#\/(.*)$/)?.[1]
+            .replace(/^projects\.md$/, 'projects')
+            .replace(/^about-me\.md$/, 'education.md');
         applying = true;
         if (path === undefined) {
             if (Desktop.active() === 'blog') Desktop.close('blog');

@@ -39,6 +39,7 @@ const Shell = (() => {
     const commands = {
         help() {
             [
+                ['whoami', 'about me'],
                 ['ls [-la] [dir]', 'list files (also ll and lt)'],
                 ['cd [dir]', 'change directory'],
                 ['cat <file>', 'print a file'],
@@ -51,6 +52,8 @@ const Shell = (() => {
                 html: `<span class="help-key">${escapeHtml(usage)}</span>${text}`,
             }));
         },
+
+        whoami() { buildWhoamiLines().forEach(line => print(line)); },
 
         pwd() { print(cwd); },
 
@@ -226,12 +229,15 @@ const Shell = (() => {
         e.preventDefault();
         const line = $input.value;
         print({ html: promptHtml() + ' ' + escapeHtml(line) });
+        const $command = $output.lastElementChild;
         if (line.trim()) history.push(line);
         historyIndex = history.length;
         $ghost.textContent = '';
         setInput('');
         run(line);
         if (!Nvim.isRunning()) prompt();
+        // whoami is taller than most windows, so start it at the top.
+        if (line.trim() === 'whoami') $shell.scrollTop += $command.getBoundingClientRect().top - $shell.getBoundingClientRect().top - 14;
     });
 
     $input.addEventListener('input', syncInput);
