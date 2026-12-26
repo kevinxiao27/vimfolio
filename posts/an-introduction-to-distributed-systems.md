@@ -60,7 +60,7 @@ However, there are some systems that would like to capture the nuance of causali
 
 **Sequential consistency** is a popular consistency model, where we define that every computer participating in the system sees each computer’s events in the order that they were created, and that it must be possible to create a total ordering of events across all computers where every read returns the most recent write before it. The semantics of sequential consistency are applicable even on a single computer, but it is easier to understand when seeing an example of it being violated:
 
-<figure class="typst"><img src="sequential-consistency.svg" alt="Four processes, each row in program order. P1: W(X, 1). P2: W(X, 2). P3: R(X, 1), then R(X, 2). P4: R(X, 2), then R(X, 1). Let A be P1’s W(X, 1) and B be P2’s W(X, 2). P3 reads 1 then 2, so A → B. P4 reads 2 then 1, so B → A. No single order satisfies both."></figure>
+<figure class="typst"><img src="sequential-consistency.svg" alt="Four processes, each row in program order. P1: W(X, 1). P2: W(X, 2). P3: R(X, 1), then R(X, 2). P4: R(X, 2), then R(X, 1). Let A be P1’s W(X, 1) and B be P2’s W(X, 2). P3 reads 1 then 2, so A → B. P4 reads 2 then 1, so B → A. It is impossible to satisfy both."></figure>
 
 Finally, we make it to strong consistency, which I’ll more formally term as **Linearizability**. This is what the consistency in CAP refers to, and means that every computer is able to see events in the same order, and this order must respect real time: if one event finishes before another begins, it comes first. There are many abstractions built upon this model like distributed locks, and in practice maintaining it often uses a consensus protocol like Raft.[^3]
 

@@ -23,6 +23,6 @@
     Let $A$ be $P_1$'s #W(1) and $B$ be $P_2$'s #W(2).
     $P_3$ reads 1 then 2, so #box($A -> B$).
     $P_4$ reads 2 then 1, so #box($B -> A$).
-    No single order satisfies both.
+    It is impossible to satisfy both.
   ],
 )
