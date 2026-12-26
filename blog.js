@@ -4,6 +4,8 @@ const Blog = (() => {
     const $view = document.getElementById('blog-view');
     const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
 
+    const GOATCOUNTER = 'https://kxiao.goatcounter.com';
+
     let slug = '';
     let shown = null;      // slug on screen, null when nothing has been rendered
     let showDrafts = false;
@@ -34,7 +36,10 @@ const Blog = (() => {
             const markdown = post && await fetchFile(`${wanted}.md`).then(r => r.text());
             if (post) parser ??= await loadParser();
             if (wanted !== slug) return;
-            if (post) renderPost(post, markdown);
+            if (post) {
+                renderPost(post, markdown);
+                if (!post.draft) trackViews(post);
+            }
             else renderList(posts.filter(p => showDrafts || !p.draft), wanted && 'That post does not exist.');
         } catch (error) {
             console.error(error);
@@ -87,6 +92,23 @@ const Blog = (() => {
         });
     }
 
+    // ── View counts ──────────────────────────────────
+
+    // GoatCounter counts each visitor once per post per session.
+    function trackViews(post) {
+        const path = `/blog/${post.slug}`;
+        if (location.hostname === 'kxiao.dev') {
+            const hit = new URLSearchParams({ p: path, t: post.title, r: document.referrer, b: navigator.webdriver ? 153 : 0 });
+            navigator.sendBeacon(`${GOATCOUNTER}/count?${hit}`);
+        }
+
+        const $views = $view.querySelector('.post-views');
+        fetch(`${GOATCOUNTER}/counter/${encodeURIComponent(path)}.json`)
+            .then(r => r.ok && r.json())
+            .then(views => { if (views) $views.textContent = ` · ${views.count} ${views.count === '1' ? 'view' : 'views'}`; })
+            .catch(() => {}); // blocked or offline: leave the count out
+    }
+
     // ── Rendering ────────────────────────────────────
 
     function renderList(posts, message) {
@@ -117,7 +139,7 @@ const Blog = (() => {
                 </nav>
                 <article class="blog-article">
                     <h1>${escapeHtml(post.title)}</h1>
-                    <p class="post-date">${post.draft ? 'Draft' : formatDate(post.date)}${seriesLine(post)}</p>
+                    <p class="post-date">${post.draft ? 'Draft' : formatDate(post.date)}<span class="post-views"></span>${seriesLine(post)}</p>
                     ${parser.parse(markdown)}
                 </article>
                 <aside class="blog-notes" aria-label="Notes"></aside>
