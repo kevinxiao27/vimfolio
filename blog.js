@@ -138,6 +138,7 @@ const Blog = (() => {
                     <p class="contents-label">Contents</p>
                 </nav>
                 <article class="blog-article">
+                    ${headerImage(post)}
                     <h1>${escapeHtml(post.title)}</h1>
                     <p class="post-date">${post.draft ? 'Draft' : formatDate(post.date)}<span class="post-views"></span>${seriesLine(post)}</p>
                     ${parser.parse(markdown)}
@@ -254,6 +255,13 @@ const Blog = (() => {
     function flash(el) {
         el.classList.add('flash');
         setTimeout(() => el.classList.remove('flash'), 1500);
+    }
+
+    function headerImage({ header }) {
+        return header ? `<figure class="post-header">
+                        <img src="${escapeHtml(header.src)}" alt="${escapeHtml(header.alt)}">
+                        <figcaption><a href="${escapeHtml(header.source)}">${escapeHtml(header.credit)}</a></figcaption>
+                    </figure>` : '';
     }
 
     function seriesLine(post) {

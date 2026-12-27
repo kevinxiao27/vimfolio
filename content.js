@@ -229,6 +229,8 @@ function buildLinkLines() {
         { html: '<span class="prompt">&gt;</span> <a class="link" href="https://github.com/kevinxiao27" target="_blank" rel="noopener">github.com/kevinxiao27</a>' },
         { html: '<span class="prompt">&gt;</span> <a class="link" href="https://www.linkedin.com/in/kevxiao/" target="_blank" rel="noopener">linkedin.com/in/kevxiao</a>' },
         { html: '<span class="prompt">&gt;</span> <a class="link" href="mailto:kevin.xiao27@gmail.com">kevin.xiao27@gmail.com</a>' },
+        { html: '' },
+        { html: 'Favicon and crow icon by <a class="link" href="https://kezrijadi.dev/" target="_blank" rel="noopener">Kezia Rijadi</a>' },
     ];
 }
 

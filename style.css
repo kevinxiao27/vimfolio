@@ -303,7 +303,7 @@ button { cursor: pointer; }
 #terminal { top: var(--top); }
 #desktop { --top: calc((100% - min(600px, 100dvh - 80px)) / 3); }
 #blog {
-  --w: min(1130px, calc(100vw - 144px));
+  --w: min(1356px, calc(100vw - 144px));
   --h: calc(100% - var(--top) - 64px);
   top: calc(var(--top) + 44px);
   left: min(100% - var(--w) - 20px, (100% - 900px) / 2 + 44px);

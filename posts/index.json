@@ -1,4 +1,5 @@
 [
-  { "slug": "an-introduction-to-distributed-systems", "title": "An introduction to distributed systems", "date": "2026-12-26", "series": "Distributed File System Series, Part 1" },
+  { "slug": "an-introduction-to-distributed-systems", "title": "An introduction to distributed systems", "date": "2026-12-26", "series": "Distributed File System Series, Part 1",
+    "header": { "src": "gopher-header.jpg", "alt": "Three blue Go gophers", "credit": "Go gopher by Renee French, CC BY 4.0", "source": "https://go.dev/blog/gopher" } },
   { "slug": "layout-sample", "title": "Layout sample", "date": "2026-12-24", "draft": true }
 ]

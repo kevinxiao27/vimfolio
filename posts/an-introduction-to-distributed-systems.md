@@ -8,29 +8,29 @@ Distributed systems are ubiquitous in modern computing, but are often invisible 
 
 [^1]: Speaking generally, {invisibility, transparency} is a desirable trait for distributed systems. When users are aware, it is usually because the system has failed to maintain the illusion of a single machine.
 
-When you use Google Drive, you expect to be able to **access** data not physically located on your computer without knowing the **location** where it is stored. There are a plethora of other properties we care about, but it’s easier to approach when understanding that the ideas within the field itself were created because they were motivated by practicality, as opposed to primitives people eventually figured out how to use.
+When you use Google Drive, you expect to be able to **access** data not on your personal computer without knowing the physical **location** that the data is actually stored. There are a plethora of other properties we care about, but I’ll mainly focus on what makes a distributed system, distributed. Let’s take a look at some definitions now:
 
-The field truly encompasses so many problems, so here’s a broad-strokes definition which I’ve paraphrased from Lamport:
-
-<div class="definition">
+<div class="callout">
 
 Distributed systems deal with multiple computers that must communicate by exchanging messages over a network, to accomplish some goal.
 
 </div>
 
-Or his own definition,
+I’ve paraphrased my definition above from Lamport, but he’s also written another definition which illuminates the key problem of this field:
 
-<div class="definition">
+<div class="callout">
 
-A distributed system is one in which the failure of a computer you didn’t even know existed can render your own computer unusable.
+“A distributed system is one in which the failure of a computer you didn’t even know existed can render your own computer unusable.”
 
 </div>
 
-Lamport plays spoiler a bit to the nature that it is infeasible to handle all possible failures, yet with some assumptions we’re able to provide guarantees within some defined set of failures.
+This quote plays spoiler to the unavoidable nature of failure, and it is infeasible to account for the total set of possible failures all at once.[^failures] However, by making some smart assumptions we’re able to provide guarantees about the systems that we create.
 
-Doing my due diligence and having skimmed over a sample size of N=2 different distributed systems syllabuses at my alma mater (CPSC 416, CPEN 431), after discussing some basic motivations for distributed systems, courses tend to begin by discussing failure semantics or primitives like Remote-Procedure Calls (RPCs) that underpin abstractions with more moving parts. This is certainly necessary, but I’d like to provide a top-down perspective instead, beginning with what is desired and has already been accomplished so any reader should be able to make the connection between disconnected course concepts and actual applications.
+[^failures]: In reality, we are able make these assumptions because we note that most failures are independent, as in a disk that fails on one server does not cause a catastrophic ripple effect of disks failing elsewhere. We even extend these assumptions to software bugs and undefined behaviours, as the makeup of a distributed system is heterogenous: with the abstraction of the network we assume that regardless of computer architecture they can correctly interface all the same.
 
-I’ll be using this example of a distributed file system in this series, because hopefully it’s something you’re already familiar with, and has many different variants to play with to explore different concepts. Today’s blog will discuss the nature of data, or rather data **consistency** models.
+Now, I’ve done my due diligence and skimmed over a total of two different syllabuses for distributed systems at my alma mater. These courses are well structured and take a classical approach: discussing failure semantics, communication primitives like RPCs, or concurrent programming are necessary for a comprehensive overview. Instead I’d like to provide a top-down perspective, and start with functionality we desire so if you, the reader, ever pick up the material it’ll be easier to make connections between concepts and applications.
+
+I’ll be using the distributed file system as the main example in my series, as I imagine it’s something most people are familiar with, and there are different variants that with slightly tweaked assumptions allow us to play with different concepts. Today’s blog will discuss the nature of data, or rather data **consistency** models.
 
 ## Consistency Models
 
@@ -58,7 +58,9 @@ In practice, many systems are **Eventually Consistent** - meaning an operation t
 
 However, there are some systems that would like to capture the nuance of causality, which we describe as a **Causally Consistent** model. With a bit more formality, for events A and B, if A happens before B, then our system must observe events respecting that order too. If, in a group chat, Alice saw Bob’s text to go climbing at Progression, and replied with a yes, everyone else will observe that Bob’s text precedes Alice’s. I’ll also mention that this consistency model implies some events are concurrent, and no ordering requirement is necessary.
 
-**Sequential consistency** is a popular consistency model, where we define that every computer participating in the system sees each computer’s events in the order that they were created, and that it must be possible to create a total ordering of events across all computers where every read returns the most recent write before it. The semantics of sequential consistency are applicable even on a single computer, but it is easier to understand when seeing an example of it being violated:
+**Sequential consistency** is a popular consistency model, where we define that every computer participating in the system sees each computer’s events in the order that they were created, and that it must be possible to create a total ordering of events across all computers where every read returns the most recent write before it.[^stronger] The semantics of sequential consistency are applicable even on a single computer, but it is easier to understand when seeing an example of it being violated:
+
+[^stronger]: It’s definitely less obvious as our consistency model becomes stronger, how a developer can provide these guarantees for users. This will be discussed more at length in future posts, but if you’re curious about causal consistency and sequential consistency, take a look at [Lamport clocks and causality](https://lamport.azurewebsites.net/pubs/time-clocks.pdf) and [Tra’s vector time pairs for file synchronization](https://dspace.mit.edu/handle/1721.1/30527) for the respective models.
 
 <figure class="typst"><img src="sequential-consistency.svg" alt="Four processes, each row in program order. P1: W(X, 1). P2: W(X, 2). P3: R(X, 1), then R(X, 2). P4: R(X, 2), then R(X, 1). Let A be P1’s W(X, 1) and B be P2’s W(X, 2). P3 reads 1 then 2, so A → B. P4 reads 2 then 1, so B → A. It is impossible to satisfy both."></figure>
 
@@ -75,7 +77,7 @@ Kevin
 
 ## References
 
-1. Lamport, Time, Clocks, and the Ordering of Events in a Distributed System (1978), for the paraphrased definition and "happens before": <https://lamport.azurewebsites.net/pubs/time-clocks.pdf>
+1. Lamport, Time, Clocks, and the Ordering of Events in a Distributed System (1978), for the paraphrased definition, "happens before", and Lamport clocks: <https://lamport.azurewebsites.net/pubs/time-clocks.pdf>
 2. Lamport, email on distribution (28 May 1987), for the quoted definition: <https://lamport.azurewebsites.net/pubs/distributed-system.txt>
 3. CPSC 416 course site (2026W1), for the syllabus comparison: <https://www.cs.ubc.ca/~ibouache/cpsc416-2026w1/>
 4. Gilbert and Lynch, Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services (2002), for CAP, and its consistency meaning linearizability: <https://www.cs.cornell.edu/courses/cs6464/2009sp/papers/brewer.pdf>
@@ -85,3 +87,4 @@ Kevin
 8. Jepsen, Linearizability, for strong consistency: <https://jepsen.io/consistency/models/linearizable>
 9. Ongaro and Ousterhout, In Search of an Understandable Consensus Algorithm (2014), for Raft: <https://raft.github.io/raft.pdf>
 10. Castro and Liskov, Practical Byzantine Fault Tolerance (1999), for PBFT: <http://pmg.csail.mit.edu/papers/osdi99.pdf>
+11. Cox and Josephson, File Synchronization with Vector Time Pairs (2005), for Tra: <https://dspace.mit.edu/handle/1721.1/30527>
