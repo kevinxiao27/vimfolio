@@ -211,7 +211,7 @@ button { cursor: pointer; }
 .ls-meta { color: var(--fg-dim); }
 
 /* 84 columns; shrinks to fit phones. */
-.ascii-art { white-space: pre; font-size: min(8px, calc((100vw - 40px) / 51)); line-height: 1; color: #2b3038; user-select: none; }
+.ascii-art { white-space: pre; font-size: min(5px, calc((100vw - 40px) / 51)); line-height: 1; color: #2b3038; user-select: none; }
 
 .prompt-user { color: var(--green); }
 .prompt-path { color: var(--blue); }

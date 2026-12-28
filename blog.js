@@ -4,13 +4,12 @@ const Blog = (() => {
     const $view = document.getElementById('blog-view');
     const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV'];
 
-    const GOATCOUNTER = 'https://kxiao.goatcounter.com';
-
     let slug = '';
     let shown = null;      // slug on screen, null when nothing has been rendered
     let showDrafts = false;
     let sections = [];     // [{ heading, button }]
     let parser = null;
+    const viewCounts = new Map(); // slug → count, fetched when the site loads
 
     // ── Opening ──────────────────────────────────────
 
@@ -38,7 +37,7 @@ const Blog = (() => {
             if (wanted !== slug) return;
             if (post) {
                 renderPost(post, markdown);
-                if (!post.draft) trackViews(post);
+                if (!post.draft) Analytics.hit(`/blog/${post.slug}`, post.title);
             }
             else renderList(posts.filter(p => showDrafts || !p.draft), wanted && 'That post does not exist.');
         } catch (error) {
@@ -94,19 +93,16 @@ const Blog = (() => {
 
     // ── View counts ──────────────────────────────────
 
-    // GoatCounter counts each visitor once per post per session.
-    function trackViews(post) {
-        const path = `/blog/${post.slug}`;
-        if (location.hostname === 'kxiao.dev') {
-            const hit = new URLSearchParams({ p: path, t: post.title, r: document.referrer, b: navigator.webdriver ? 153 : 0 });
-            navigator.sendBeacon(`${GOATCOUNTER}/count?${hit}`);
-        }
-
-        const $views = $view.querySelector('.post-views');
-        fetch(`${GOATCOUNTER}/counter/${encodeURIComponent(path)}.json`)
-            .then(r => r.ok && r.json())
-            .then(views => { if (views) $views.textContent = ` · ${views.count} ${views.count === '1' ? 'view' : 'views'}`; })
-            .catch(() => {}); // blocked or offline: leave the count out
+    async function prefetchViews() {
+        const posts = await getPosts().catch(() => []);
+        posts.filter(post => !post.draft).forEach(async post => {
+            const count = await Analytics.views(`/blog/${post.slug}`);
+            if (!count) return;
+            viewCounts.set(post.slug, count);
+            // A post opened by a direct link can be on screen before its count arrives.
+            const $views = shown === post.slug && $view.querySelector('.post-views');
+            if ($views) $views.textContent = viewsText(post);
+        });
     }
 
     // ── Rendering ────────────────────────────────────
@@ -140,7 +136,7 @@ const Blog = (() => {
                 <article class="blog-article">
                     ${headerImage(post)}
                     <h1>${escapeHtml(post.title)}</h1>
-                    <p class="post-date">${post.draft ? 'Draft' : formatDate(post.date)}<span class="post-views"></span>${seriesLine(post)}</p>
+                    <p class="post-date">${post.draft ? 'Draft' : formatDate(post.date)}<span class="post-views">${viewsText(post)}</span>${seriesLine(post)}</p>
                     ${parser.parse(markdown)}
                 </article>
                 <aside class="blog-notes" aria-label="Notes"></aside>
@@ -268,6 +264,11 @@ const Blog = (() => {
         return post.series ? ` <span class="post-series">${escapeHtml(post.series)}</span>` : '';
     }
 
+    function viewsText({ slug }) {
+        const count = viewCounts.get(slug);
+        return count ? ` · ${escapeHtml(count)} ${count === '1' ? 'view' : 'views'}` : '';
+    }
+
     function formatDate(date) {
         return new Date(date + 'T00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
     }
@@ -289,6 +290,8 @@ const Blog = (() => {
         showDrafts = false;
         $view.replaceChildren();
     }
+
+    prefetchViews();
 
     return {
         launch, open, reset,

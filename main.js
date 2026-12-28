@@ -15,12 +15,19 @@ const Router = (() => {
     function update() {
         if (applying) return;
         const hash = current();
+        track();
         if (hash === location.hash) return;
         try {
             history.pushState(null, '', hash || location.pathname + location.search);
         } catch {
             // Sandboxed previews don't allow history changes.
         }
+    }
+
+    // Posts are counted by the blog, once they have loaded.
+    function track() {
+        const path = current().slice(1) || '/';
+        if (!path.startsWith('/blog/')) Analytics.hit(path, path === '/' ? 'Home' : path.slice(1));
     }
 
     function apply() {
@@ -39,6 +46,7 @@ const Router = (() => {
             Shell.edit(resolvePath(path, START_DIR), section);
         }
         applying = false;
+        track();
     }
 
     addEventListener('popstate', apply);
