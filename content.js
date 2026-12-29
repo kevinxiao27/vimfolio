@@ -16,7 +16,7 @@ const EDUCATION = [
         // Newest first.
         coursework: [
             { course: 'CPSC 448 – Directed Studies in Computer Science', grade: '98%', term: '2026W' },
-            { course: 'CPSC 416 – Distributed Systems', grade: '94%', term: '2026W' },
+            { course: 'CPSC 416 – Distributed Systems', grade: '95%', term: '2026W' },
             { course: 'CPSC 310 – Introduction to Software Engineering', grade: '96%', term: '2026W' },
             { course: 'CPSC 320 – Intermediate Algorithm Design and Analysis', grade: '96%', term: '2025W' },
             { course: 'CPSC 317 – Introduction to Computer Networking', grade: '100%', term: '2025W' },
